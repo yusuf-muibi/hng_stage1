@@ -29,8 +29,8 @@ A RESTful API service that analyzes strings and stores their computed properties
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
-   cd string-analyzer-service
+   git clone https://github.com/yusuf-muibi/hng_stage1.git
+   cd hng_stage1
    ```
 
 2. **Create a virtual environment** (recommended)
@@ -176,8 +176,8 @@ Open `http://localhost:8000/docs` in your browser for a beautiful, interactive A
 
 3. **Clone your repository**:
    ```bash
-   git clone https://github.com/yourusername/string-analyzer-service.git
-   cd string-analyzer-service
+   git clone https://github.com/yusuf-muibi/hng_stage1.git
+   cd hng_stage1
    ```
 
 4. **Create a virtual environment**:
@@ -226,12 +226,21 @@ Open `http://localhost:8000/docs` in your browser for a beautiful, interactive A
 ## Project Structure
 
 ```
-string-analyzer-service/
-├── app.py              # Main application file
-├── requirements.txt    # Python dependencies
-├── Procfile           # Process file for deployment
-├── README.md          # This file
-└── .gitignore         # Git ignore file
+hng_stage1/
+├── app.py                # API application
+├── wsgi.py               # WSGI entry point for PythonAnywhere
+├── tests/test_api.py     # Automated tests
+├── requirements.txt      # Runtime dependencies
+├── requirements-dev.txt  # Test dependencies
+├── Procfile              # Process file for deployment
+└── README.md
+```
+
+## Running the automated tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
 ```
 
 ## Testing Examples

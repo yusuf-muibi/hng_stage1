@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import Response
 from pydantic import BaseModel, field_validator
 from typing import Dict, Any, Optional, List
-from datetime import datetime
+from datetime import datetime, timezone
 import hashlib
 import re
 
@@ -194,8 +194,8 @@ async def create_string(request: StringRequest):
     record = {
         "id": sha256_hash,
         "value": value,
-        "properties": properties.dict(),
-        "created_at": datetime.utcnow().isoformat() + "Z"
+        "properties": properties.model_dump(),
+        "created_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     }
     
     strings_db[value] = record
